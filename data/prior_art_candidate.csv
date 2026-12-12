@@ -1,0 +1,19 @@
+check,scope,result,status,how
+SIMBAD (CfA mirror TAP),5 arcsec,no object,CLEAR,"scripts/simbad_refs.py; control: QSO/EB survivors return their SIMBAD entries"
+VSX,10 arcsec,no entry,CLEAR,data/prior_art_candidate_catalogs.csv (control Gaia20cdd found)
+"ZTF, ATLAS, ASAS-SN, Gaia DR3 variable catalogues",5-10 arcsec,no entry,CLEAR,data/prior_art_candidate_catalogs.csv (controls found)
+Stage C catalogue set (dippers, YSO, RCB, QSO),5 arcsec,no hit,CLEAR,"_work/surv_catalogs.csv via scripts/stageC_catalogs.py (Marton WISE YSO row UNVERIFIED: control failed)"
+Gaia DR4 vari tables,source_id,none (phot_variable_flag NON_VARIABLE),CLEAR,scripts/gaia_match.py; Gaia DR4 covers 2014.6-2020.1 when the star was flat
+Transient Name Server,10 arcsec,No results,CLEAR,web search page 2026-12-12; control Gaia20cdd/AT 2020jem found by the same query
+Gaia DR4 science_alerts table (alerts Gaia15aaf to Gaia20axw),source_id,no entry,CLEAR,scripts/candidate_fetch_gaia_ap.py (covers alerts to early 2020 only; the fade began in 2021)
+Gaia Science Alerts index (alerts after early 2020),position,site unreachable 2026-12-12,UNVERIFIED,"gsaweb.ast.cam.ac.uk did not answer; Gaia alerts are also reported to TNS, which is clear (D16)"
+ALeRCE broker,3 arcsec,ZTF21aatsofn: automatic classifications only (CV/Nova or AGN-like stamp),LISTED_AUTOMATIC,alert broker listing; not a report or study
+Gaia DR4 community catalogues (29 Zenodo records; GitHub caches),position 5 arcsec and source_id,no hit,CLEAR,scripts/archive_scan.py (cache from On/Off Stars v3; positive control 728670 hits 35 files)
+Skydex (macrogrants/skydex main 2026-12-12),position and source_id,no hit,CLEAR,"scripts/archive_scan.py; includes T. Lantin's ZTF DR24 cluster-dimming search (its candidate is a different star, 2 deg away)"
+"Mathur 2026 (Zenodo 25104243, 25104247, 25107130)",source_id and position,no hit,CLEAR,scripts/archive_scan.py
+Tzanidakis+2025 (ApJ 991 118) all 81 main-sequence dippers,2 arcsec,no match,CLEAR,machine-readable Table 2 via scripts/pa_lists.py
+"JoHantgen+2026, Petz & Kochanek 2025 Candidates, Hu+2026 ZTF-CBO",2 arcsec,no match,CLEAR,scripts/pa_lists.py
+Web search (alert name; Gaia id; AllWISE name),text,nothing about this star,CLEAR,"queries 2026-12-12; search engines miss things"
+ADS full text,text,not searched (needs a key),UNVERIFIED,limitation (D16)
+Goyal 2026 further-candidate list (Zenodo 24118801),list,restricted files,UNVERIFIED,"the record's main star is in the Galactic plane, not ours; the candidate list cannot be read (D16)"
+arXiv API (metadata and abstracts),"alert name, Gaia id, AllWISE name",0 results each,CLEAR,"export.arxiv.org query 2026-12-12; control KH 15D returns 46"

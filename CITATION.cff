@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this release, please cite it as below."
+title: "Deep dimmers from the ground: a ZTF DR23 search and one new fading-star candidate (v1)"
+type: software
+authors:
+  - family-names: Pinho
+    given-names: Ricardo
+    orcid: "https://orcid.org/0009-0006-2744-2599"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/rpinho/deep-dimmers-ztf-2026"
+keywords:
+  - ZTF
+  - Gaia DR4
+  - dipper stars
+  - variable stars
+  - stellar dimming
+abstract: >-
+  A search of all 7.57 billion ZTF DR23 objects-table rows for two-band fades of at least 1 mag lasting at
+  least 10 days, vetted with Gaia DR4 epoch photometry, controls and injection tests. One new candidate,
+  Gaia DR4 1842873159934811136 (ZTF21aatsofn), a G/K star about 1-3 kpc below the Galactic plane, was flat in
+  2014-2020 and has faded by up to 2.8 mag since 2021, redder when fainter; its nature is undetermined. Text and figures are CC-BY-4.0 (LICENSE-docs).

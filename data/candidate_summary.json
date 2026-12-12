@@ -1,0 +1,81 @@
+{
+ "gaia_dr4_source_id": "1842873159934811136",
+ "ztf_dr23_star_id": "642208400017548",
+ "alert_name": "ZTF21aatsofn",
+ "gaia_G_median_2014_2020": 18.84233283996582,
+ "gaia_G_rms_2014_2020": 0.025653130753299135,
+ "gaia_n": 95,
+ "gaia_last_epoch_mjd": 58864.907353553026,
+ "ztf_last_epoch_mjd": 60948.2512153,
+ "zg_n_pre": 313,
+ "zg_n_post": 257,
+ "zg_base_pre": 19.3612213,
+ "zg_rms_pre": 0.0605637652199985,
+ "zg_median_post": 20.1979332,
+ "zg_p95_post": 21.24178696,
+ "zg_max_fade": 2.423240700000001,
+ "zg_frac_post_fainter_1mag": 0.377431906614786,
+ "zg_magerr_post_median": 0.101953164,
+ "zr_n_pre": 914,
+ "zr_n_post": 433,
+ "zr_base_pre": 18.7971363,
+ "zr_rms_pre": 0.040249995449999645,
+ "zr_median_post": 19.240963,
+ "zr_p95_post": 20.23339886,
+ "zr_max_fade": 2.8131428000000014,
+ "zr_frac_post_fainter_1mag": 0.13394919168591224,
+ "zr_magerr_post_median": 0.0553360172,
+ "zi_n_pre": 19,
+ "zi_n_post": 19,
+ "zi_base_pre": 18.5773582,
+ "zi_rms_pre": 0.0266779044000024,
+ "zi_median_post": 18.8411636,
+ "zi_p95_post": 19.520443320000002,
+ "zi_max_fade": 1.1702309,
+ "zi_frac_post_fainter_1mag": 0.05263157894736842,
+ "zi_magerr_post_median": 0.0574753843,
+ "colour_slope_dg_dr": 1.525744316790991,
+ "colour_slope_ci68": [
+  1.470478538924388,
+  1.5876879930098624
+ ],
+ "colour_pairs": 209,
+ "ism_slope_ps1_rv31": 1.397,
+ "colour_estimators": {
+  "ols_free_intercept": 1.525744316790991,
+  "ols_through_origin": 1.8449244089605081,
+  "orthogonal_free_intercept": 1.7490069981763798,
+  "median_ratio_dr_gt_0p3": 1.9433368270251918
+ },
+ "colour_ratio_by_depth": [
+  {
+   "dr_lo": 0.1,
+   "dr_hi": 0.3,
+   "n": 65,
+   "median_dg_over_dr": 2.592397946712275
+  },
+  {
+   "dr_lo": 0.3,
+   "dr_hi": 0.6,
+   "n": 82,
+   "median_dg_over_dr": 2.0023591943430343
+  },
+  {
+   "dr_lo": 0.6,
+   "dr_hi": 1.0,
+   "n": 39,
+   "median_dg_over_dr": 1.8978949565074992
+  },
+  {
+   "dr_lo": 1.0,
+   "dr_hi": 2.0,
+   "n": 12,
+   "median_dg_over_dr": 1.6721251025121295
+  }
+ ],
+ "colour_note": "g-band points fainter than ~21 are missing at the deepest r fades (censoring), which biases the deep end low",
+ "alerts_n": 555,
+ "alerts_negative": 555,
+ "alerts_first_mjd": 59313.45307870023,
+ "alerts_last_mjd": 61095.556064799894
+}

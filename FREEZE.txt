@@ -1,0 +1,87 @@
+DEEP DIMMERS FROM THE GROUND — FROZEN METHOD
+Frozen: 2026-12-11 (UTC evening), before any candidate-level data was read.
+Companion to On/Off Stars (Gaia DR4, github.com/rpinho/on-off-stars-2026).
+
+Pre-freeze probes (disclosed): IRSA TAP schema listing; one count(*) on a 4x4 deg box;
+the ZTF objects-table row of control 728670102601913728 (to learn the column semantics);
+the S3 schema of the ZTF DR23 objects HATS table. Finding: the objects-table
+"percentiles_*" columns are not usable as magnitude quantiles (all lie brighter than
+the median for 728670), and nabovemeanbystd_* / stetsonj are 0 or NaN for it. So the
+selection uses only medianmag, meanmag, maxmag, skewness, magrms, ngoodobs.
+
+GOAL
+Stars that fade by >= 1.0 mag (lose >= 60% of their light) below a stable baseline,
+for >= 10 days, in at least two bands, found directly in ground-based survey data,
+and not reported before.
+
+DATA (public releases only)
+- Selection survey: ZTF DR23 objects table (IRSA, HATS Parquet on AWS
+  s3://ipac-irsa-ztf/contributed/dr23/objects/hats/, 7,568,652,529 per-band rows,
+  dec > ~-30 deg). All rows are scanned.
+- Light curves: ZTF DR lightcurves (IRSA lightcurve service / DR23 HATS).
+- Vetting: ASAS-SN Sky Patrol v2 (public), ATLAS forced photometry only if publicly
+  reachable without anyone signing in (else stated as not used), Gaia DR4 epoch
+  photometry and vari tables, NEOWISE where useful.
+
+STAGE A — objects-table prefilter (per band row)
+  ngoodobs >= 30
+  12.5 <= medianmag <= 19.5
+  maxmag - medianmag >= 1.0
+  meanmag - medianmag >= 0.02      (the faint points carry weight; kills lone outliers)
+  skewness >= 1.0                  (excursions are fades, not brightenings)
+Two-band requirement: a zg row and a zr row within 1.5 arcsec both pass.
+(Single-band passers are kept only as an exploratory list, never ranked.)
+
+STAGE B — light-curve criteria (both zg and zr, catflags == 0 points only)
+  baseline = median mag; sigma_base = 1.4826*MAD of points within 0.5 mag of baseline
+  dip point: mag >= baseline + 1.0
+  episode: time-ordered dip points with no baseline point (|mag-baseline| < 0.3)
+           between them; episode duration = last - first dip point
+  PASS a band if: an episode has >= 3 dip points, on >= 2 distinct nights,
+           duration >= 10 days
+  PASS star if: both zg and zr PASS with overlapping episodes (within 30 days)
+  Recovery or ongoing: the episode is followed by baseline points (recovered) or is
+           the end of the light curve (ongoing); both allowed, recorded.
+  Stable baseline (rejects Miras / large-amplitude pulsators):
+           sigma_base <= 0.10 mag AND fraction of points brighter than
+           baseline - 0.5 mag <= 2%.
+  Periodic-eclipse check: dip points must not fold on a period < 30 d
+           (Lomb-Scargle / BLS on dip mask; flag, reviewed by eye).
+
+STAGE C — rejection
+  - Known variable classes: VSX (any class except unknown/MISC/dipper-type), Gaia DR3/DR4
+    vari classifications (eclipsing, LPV, RR Lyrae, Cepheid, YSO class reported),
+    SIMBAD object types of variable/YSO.
+  - YSO regions: reject if YSO-like (SIMBAD YSO/Orion/TTauri, or WISE W1-W2 > 0.5 with
+    |b| < 15 deg) unless |b| >= 15 deg.
+  - Blends: a Gaia source within 5 arcsec brighter than (target G + 1.5) -> flagged;
+    dip must persist in ZTF PSF photometry from >= 2 distinct field/ccd/quadrant
+    combinations where available (edge-of-CCD artefacts).
+  - Every survivor is inspected (light curve plot) and the reason for any by-eye
+    rejection is written down.
+
+CONTROLS (must be recovered where covered; a miss is reported, not hidden)
+  On/Off Rank 1 2241990009599974656 (ZTF), Rank 2 6808071240643214976 (ZTF),
+  Rank 4 5362426995896831104 (dec -48: outside ZTF; checked in ASAS-SN only),
+  728670102601913728, 420785642573832576, 6847340813826419200 (ZTF).
+  Shallow tier: Boyajian's star KIC 8462852 (V~11.7, dips <= 22%): expected NOT to pass
+  the 1-mag cut and is likely saturated in ZTF; used to show what the shallow tier sees.
+  Recovery is judged at Stage A and at Stage B separately.
+
+PRIOR-ART AUDIT (before any "new" word)
+  Gaia DR4 community catalogs: Frostbyrne Zenodo 24943347, Xu/Ryze-ai 25037381,
+  Patel 25029512, Russell/Space Dealer 25082061, Apples 24912343,
+  Mathur 25104243 / 25104247; Skydex; VSX; SIMBAD; ZTF dipper/fader papers
+  (incl. ZTF/ASAS-SN dipper and long-fade searches) and arXiv/ADS.
+  Fail-closed: if a catalogue cannot be queried, the star is "UNVERIFIED", not "new".
+
+RANKING
+  New two-band deep dimmers ranked by (depth in r, duration, high-latitude, clean
+  baseline). Prior-art hits are kept as "independent recovery", credited by name.
+
+OUTPUT
+  Ranked CSV, report, figures, scripts; blind clean-room referee (<= 3 rounds, only
+  FATAL blocks); release with Zenodo DOI; LAUNCH_FACTS.md for Antigravity. If nothing
+  new survives, a written negative result with the completeness numbers.
+
+Any change after this point goes in DEVIATIONS.md with the reason and the date.

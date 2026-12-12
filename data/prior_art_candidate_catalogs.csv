@@ -1,0 +1,13 @@
+catalogue,radius_arcsec,what,candidate_rows,control_rows,status
+B/vsx,10,VSX (control Gaia20cdd),0,1,CLEAR
+J/ApJS/249/18,5,"ZTF periodic variables, Chen+2020 (control Gaia20cdd)",0,1,CLEAR
+J/AJ/156/241,5,"ATLAS variables, Heinze+2018 (control Gaia20cdd)",0,1,CLEAR
+II/366,10,ASAS-SN variables (control ASASSN-V J121809.62-055411.8),0,1,CLEAR
+I/358,5,Gaia DR3 variability classes (control same EB),0,7,CLEAR
+II/335,5,"GALEX GUVcat AIS (UV; control Gaia20cdd, a CV)",0,0,UNVERIFIED
+IX/58,30,Swift 2SXPS X-ray (control Gaia20cdd; may be empty),0,0,UNVERIFIED
+IX/69,15,XMM 4XMM-DR13 (control Crab),0,1,CLEAR
+J/A+A/588/A103,60,ROSAT 2RXS (control Crab),0,0,UNVERIFIED
+II/328/allwise,5,AllWISE,1,1,HIT
+II/365/catwise,5,CatWISE2020,0,0,UNVERIFIED
+J/ApJS/254/33,5,"SPICY YSO candidates (control: none chosen, informative only)",0,0,UNVERIFIED

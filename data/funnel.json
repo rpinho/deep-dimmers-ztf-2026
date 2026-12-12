@@ -1,0 +1,24 @@
+{
+ "stageA_rows_scanned": 7568652529,
+ "stageA_rows_kept": 792635,
+ "stageA_stars": 714937,
+ "stageA_strict_two_band": 31913,
+ "stageA_relaxed": 101259,
+ "hib_targets": 45722,
+ "hib_targets_strict": 12785,
+ "hib_complete": 10439,
+ "hib_complete_strict": 4707,
+ "coverage": {
+  "relaxed_only|COMPLETE": 5732,
+  "relaxed_only|DECIDED_FAIL": 13544,
+  "relaxed_only|PENDING": 13661,
+  "strict|COMPLETE": 4707,
+  "strict|DECIDED_FAIL": 8078
+ },
+ "pass_dip_2band_frozen": 1303,
+ "pass_stageB_frozen": 35,
+ "pass_dip_2band_relaxed": 1551,
+ "stageB_survivors": 73,
+ "unexplained_no_disposition": 0,
+ "candidates_after_inspection": 1
+}

@@ -1,0 +1,10 @@
+star_id,disposition,reason
+1665101200003268,control,"Positive control Gaia DR4 728670102601913728 (Frostbyrne 2026; Jimenez Alba 2026; Mathur 2026). Recovered."
+824103100008607,known,"Gaia20cdd, VSX NL/VY (nova-like CV, VY Scl low state); 3.4 mag low state in 2022. Also in community Gaia DR4 tables (Frostbyrne, Zenodo 24943347)."
+446116200003841,known,"ZTF22aanygxe, VSX NL/VY; SIMBAD WD*. Also listed in Zenodo 25093655."
+537102200005891,artefact,"Also a Chen+2020 ZTF periodic variable (ZTFJ180610.54+093241.5). Faint state only in the first ZTF season (2018 Mar-Sep), one field/CCD/quadrant; Gaia DR4 G is flat at 18.07 +/- 0.01 mag through 2018.1-2018.7 (epoch photometry), so the ZTF faint state is not real."
+294215100010890,not_a_star,"No Gaia DR4 source within 2 arcsec; Pan-STARRS has only faint objects detected in 2-3 epochs each, no point source with a stable mean; ALeRCE ZTF19abcejjc is non-stellar (stamp classifier AGN 0.93; light-curve classifiers stochastic/transient). The 'baseline' is a bright 2018 episode; b = -73."
+642208400017548,CANDIDATE,"Gaia DR4 1842873159934811136 (ZTF21aatsofn). Flat in Gaia DR4 G 2014.9-2020.0 (18.84, rms 0.026) and ZTF 2018-2020; from 2021 deep, structured fades every season (up to 2.4 mag g, 2.8 mag r), still faint in 2025. Seen in 3 field/CCD/quadrant sets, in i band and in 555 negative ZTF alerts. Delta-g/Delta-r = 1.53 (ISM 1.40). No prior report found (data/prior_art_candidate.csv)."
+1509101100022260,artefact,"One ~1.8 mag ZTF dip in 2019.8-2020.1, only in sparse secondary field 1509; Gaia DR4 G flat at 15.17 (rms < 0.01) at 2019.8-2019.9 and ASAS-SN g (2,918 points) shows no dip."
+823107100000189,known,"ES Dra, VSX UGZ+VY (Z Cam/VY Scl cataclysmic variable); SIMBAD CV*. Listed in Frostbyrne (Zenodo 24943347) and Patel (Zenodo 25029512)."
+415106300006718,not_a_fade,"Monotonic 1.5 mag brightening over 2018-2025 at G = 20.7; the 'dip' is the early faint state measured against a later median. Gaia DR3 QSO candidate (low probability). Not a fading star; not pursued."
