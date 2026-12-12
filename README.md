@@ -1,5 +1,7 @@
 # Deep dimmers from the ground: ZTF DR23 search, v1 (2026)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25137508.svg)](https://doi.org/10.5281/zenodo.25137508)
+
 A search of the whole ZTF DR23 objects table (7,568,652,529 rows) for stars that fade by at least 1 mag
 in two bands for 10 days or more, with Gaia DR4 vetting, injection tests, controls and a prior-art check.
 Companion to [On/Off Stars](https://github.com/rpinho/on-off-stars-2026), which searched Gaia DR4.

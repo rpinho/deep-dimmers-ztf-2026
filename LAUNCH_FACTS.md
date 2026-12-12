@@ -1,10 +1,10 @@
 # LAUNCH_FACTS: deep dimmers from the ground (ZTF DR23), v1
 
 Facts for anyone writing about this release (Antigravity included). Every line is checked against
-REPORT.md. No X post from this lane. DOI and repo URL are filled in after release.
+REPORT.md. No X post from this lane. 
 
-- Repo: https://github.com/rpinho/deep-dimmers-ztf-2026 (pending)
-- DOI: pending (Zenodo, after the blind referee converges)
+- Repo: https://github.com/rpinho/deep-dimmers-ztf-2026
+- DOI: 10.5281/zenodo.25137508 (https://doi.org/10.5281/zenodo.25137508)
 - Companion to On/Off Stars: https://github.com/rpinho/on-off-stars-2026 (DOI 10.5281/zenodo.25106970)
 
 ## What it is
