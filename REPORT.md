@@ -1,8 +1,11 @@
-# Deep dimmers from the ground: a search of ZTF DR23, and a star fading since 2021 (v1)
+# Deep dimmers from the ground: a search of ZTF DR23, and a star fading since 2021 (v1.1)
 
 Ricardo Pinho (ORCID 0009-0006-2744-2599), 2026-12-12. Companion to On/Off Stars (Gaia DR4,
 https://github.com/rpinho/on-off-stars-2026). AI agents did the analysis under the author's direction
 (section 8). Checked by blind AI referee review, not peer-reviewed.
+
+v1.1 (2026-12-12) finishes the 13,661 relaxed-tier stars that v1 left pending at |b| ≥ 10° (D20). It adds
+31 survivors, all explained, and no new candidate; nothing about the candidate changes.
 
 ## Summary
 
@@ -25,23 +28,23 @@ https://github.com/rpinho/on-off-stars-2026). AI agents did the analysis under t
   - No prior report found (section 4). The Gaia Science Alerts index (alerts after early 2020), ADS
     full text and one restricted community candidate list (Zenodo 24118801) could not be checked (D16).
   - It passes the frozen method end to end: strict two-band Stage A, then frozen Stage B.
-- **Everything else is explained.** All 73 Stage B survivors at |b| ≥ 10° have a written disposition:
-  - 64 rejected by the frozen rules: Gaia DR4 AGN/ECL/YSO/LPV classes, QSOs, periodic eclipses,
+- **Everything else is explained.** All 104 Stage B survivors at |b| ≥ 10° have a written disposition:
+  - 92 rejected by the frozen rules: Gaia DR4 AGN/ECL/YSO/LPV classes, QSOs, periodic eclipses,
     blends, high proper motion;
   - 3 known CVs not caught by those rules (a fourth, rejected by its Gaia DR4 class, is also a VSX
-    CV);
+    CV), plus a VSX YSO and a catalogued variable in M31;
   - 2 ZTF artefacts, both refuted with simultaneous Gaia DR4 epoch photometry;
   - 1 non-stellar source (no Gaia DR4 counterpart);
-  - 1 slow brightening;
+  - 2 slow brightenings (one is a compact radio source, likely an AGN);
   - 1 positive control (728670102601913728).
 - **Scope.**
   - Stage A covered the whole ZTF DR23 objects table: 7,568,652,529 rows.
   - Stage B covers |b| ≥ 10°. There the frozen (strict) tier is complete with respect to its fetch
     list (the ZTF object ids with a ≥ 1-mag objects-table row): 12,785 of 12,785 stars are evaluated or
     decided.
-  - The relaxed tier is 59% complete: 19,276 of 32,937 stars evaluated or decided, 13,661 still pending
-    because the IRSA light-curve service was slow on the release day.
-  - The Galactic plane (|b| < 10°) is not in v1.
+  - The relaxed tier is now complete too (v1.1): 32,937 of 32,937 stars evaluated or decided. v1 had
+    left 13,661 of them pending; finishing them added 31 survivors, all explained, and no candidate.
+  - The Galactic plane (|b| < 10°) is not searched.
 - **Completeness.** For grey fades that the ZTF cadence actually samples, the pipeline recovers 92–98%
   (relaxed tier) and 77–95% (frozen tier) of injected fades of 1.5–3 mag lasting 30–300 days
   (section 3.5). Overall completeness is set by sampling and the ZTF depth: about 50–65% for hosts
@@ -67,7 +70,7 @@ https://github.com/rpinho/on-off-stars-2026). AI agents did the analysis under t
 ## 2. Method
 
 The method was frozen in `FREEZE.txt` before any candidate-level data was read. Changes made
-afterwards are numbered in `DEVIATIONS.md` (D1–D19), each with its reason.
+afterwards are numbered in `DEVIATIONS.md` (D1–D20), each with its reason.
 
 - **Stage A (objects table, per band row).**
   - Cuts: ngoodobs ≥ 30; 12.5 ≤ median ≤ 19.5; max − median ≥ 1.0; mean − median ≥ 0.02;
@@ -122,9 +125,9 @@ Deviations that matter most for reading the result:
 | Strict two-band Stage A / relaxed Stage A (all sky) | 31,913 / 101,259 |
 | Stage B targets at \|b\| ≥ 10° (strict / relaxed-only) | 45,722 (12,785 / 32,937) |
 | Strict tier: complete + decided (of its fetch list) | 4,707 + 8,078 = 12,785 (100%) |
-| Relaxed-only tier: complete + decided + pending | 5,732 + 13,544 + 13,661 |
-| Complete stars passing the frozen Stage B | 35 |
-| Stage B survivors (frozen or relaxed, after pass 2) | 73 |
+| Relaxed-only tier: complete + decided (of its fetch list) | 9,934 + 23,003 = 32,937 (100%) |
+| Complete stars passing the frozen Stage B | 42 (31 strict-tier, i.e. the frozen method end to end; 11 relaxed-only) |
+| Stage B survivors (frozen or relaxed, after pass 2) | 104 |
 | Left after Stage C and inspection (`candidates_after_inspection`) | 1 (the candidate) |
 
 Files:
@@ -149,19 +152,20 @@ Files:
 The search recovers both controls whose dimming fits its definition and ZTF coverage. The misses are
 explained by coverage or by a different kind of variability.
 
-### 3.3 The 73 Stage B survivors
+### 3.3 The 104 Stage B survivors
 
 | Disposition | n | Examples |
 |---|---|---|
-| Gaia DR4 class AGN, plus QSO catalogues | 28 | SDSS quasars, Milliquas, Gaia DR3 QSO candidates |
-| Gaia DR4 class, no QSO-catalogue flag | 25 | 17 ECL, 5 AGN, 2 YSO, 1 LPV. Includes a VSX nova-like CV, 416104300000571 (Gaia DR4 ECL), and a Gaia DR4 YSO 3.4′ from the λ Ori South group (458113400003185, 3.2-mag dip in 2020) |
+| Gaia DR4 class AGN or blazar, plus QSO catalogues | 52 | SDSS quasars, Milliquas, Gaia DR3 QSO candidates |
+| Gaia DR4 class, no QSO-catalogue flag | 28 | 18 ECL, 6 AGN, 2 YSO, 2 LPV. Includes a VSX nova-like CV, 416104300000571 (Gaia DR4 ECL), and a Gaia DR4 YSO 3.4′ from the λ Ori South group (458113400003185, 3.2-mag dip in 2020) |
 | High proper motion (> 150 mas/yr) artefacts | 6 | moving stars leaving the 1.5″ match |
-| Blends | 4 | |
+| Blends | 5 | includes 1448201400013447, where a high-proper-motion star passes the position around 2021 (D18) |
 | YSO at \|b\| < 15° | 1 | |
 | Known CVs (VSX), not caught by the rules above | 3 | Gaia20cdd (NL/VY), ZTF22aanygxe (NL/VY), ES Dra (UGZ+VY) |
+| Other known objects, not caught by the rules above | 2 | VSSP J175100.41-003444.5 (VSX YSO), [JPN2003] V176 (a variable in M31, 695311400041898) |
 | ZTF artefacts | 2 | 537102200005891 (2018 faint state; Gaia G flat at 18.07 ± 0.01 then), 1509101100022260 (2019 dip in one sparse field; Gaia flat at 15.17, ASAS-SN 2,918 points without a dip) |
 | Not a star | 1 | 294215100010890, no Gaia or Pan-STARRS point source; ALeRCE non-stellar |
-| Not a fade | 1 | 415106300006718, slow 1.5-mag brightening at G = 20.7 |
+| Not a fade | 2 | 415106300006718, slow 1.5-mag brightening at G = 20.7; 470203200002624, a 1.5-mag brightening in 2021–22 of PMN J1052+0209, a compact radio source in ICRF3 (likely an AGN) |
 | Control | 1 | 728670102601913728 |
 | **Candidate** | **1** | **642208400017548** |
 
@@ -367,14 +371,20 @@ UNVERIFIED rather than clear.
 - Control 420785642573832576: first reported by Joshua Wolk on Skydex (2026-12-02), also highlighted
   by Frostbyrne.
 - Control 6808071240643214976 (On/Off Rank 2): Patel 2026 (Zenodo 25029512).
+- v1.1 survivors: 434216400040981 is VSX VSSP J175100.41-003444.5 (YSO, r 18.1–20.2); its ZTF fade since
+  2023 is already within that VSX range. 470203200002624 is PMN J1052+0209 (Parkes-MIT-NRAO survey), in
+  ICRF3 (Charlot et al. 2020). 695311400041898 is [JPN2003] V176 (Joshi et al. 2003, A&A 402, 113). None
+  of the 31 v1.1 survivors appears in the community archives.
+- The candidate itself was posted to Skydex by us after this prior-art check
+  (https://github.com/macrogrants/skydex/pull/927); that entry is not prior art.
 
 ## 5. Limitations
 
-- **v1 coverage.**
+- **Coverage.**
   - |b| < 10° is not searched.
-  - At |b| ≥ 10°, 13,661 relaxed-only stars are pending. The candidate came from the frozen tier,
-    which is complete with respect to its fetch list (ids with a ≥ 1-mag objects-table row).
-  - The fetch list is in `data/stageB_coverage.csv.gz`; v1.1 will finish it.
+  - At |b| ≥ 10°, both tiers are complete with respect to their fetch lists (ids with a ≥ 1-mag
+    objects-table row); `data/stageB_coverage.csv.gz`. v1 left 13,661 relaxed-only stars pending;
+    v1.1 finished them (D20).
 - **One candidate is one star.** We have no spectrum, and nothing beyond ZTF sees the fade: ASAS-SN
   is too shallow at G = 18.8, and ATLAS needs an account. The ZTF evidence is strong because three
   detector sets, the neighbours and the alert stream agree, but it is one survey.
@@ -383,15 +393,15 @@ UNVERIFIED rather than clear.
 - **Stage A is approximate.** It uses objects-table statistics, so a fade that ZTF's per-row skewness
   hides is lost before Stage B. Stage A completeness in section 3.5 is approximate.
 - **Pass 2.** The relaxed tier uses DR23 Parquet light curves without magerr. Pass 2 takes magerr from
-  IRSA or from the same Parquet row group (D13). Of 282 stars that reached it, 254 got magerr, 28 did
-  not need it, and none failed; 73 pass (`data/stageB_pass2.csv`). The `pass_stageB_relaxed` column in
-  `stageB_evaluated_hib.csv.gz` is the pre-pass-2 flag (56 stars); the 17 others pass only with their own
-  magerr.
+  IRSA or from the same Parquet row group (D13). Of 404 stars that reached it, 369 got magerr, 35 did
+  not need it, and none failed; 104 pass (`data/stageB_pass2.csv`). The `pass_stageB_relaxed` column in
+  `stageB_evaluated_hib.csv.gz` is the pre-pass-2 flag and is not used for selection; where a star's
+  light curve mixes ids with and without magerr it can read False for a star that passes pass 2 (D20).
 - **Catalogue gaps.** The Marton et al. WISE YSO catalogue failed its own control, so it is UNVERIFIED
   for all stars. The AllWISE colour test was re-run after a parser fix (D17); no disposition changed.
   The community-archive id match was re-run after a second precision fix (D19); it added one credit
   (ES Dra in Frostbyrne). The community cache was downloaded on 2026-12-10/11 (Skydex on 12-12).
-- **Stage C as run differs from FREEZE.txt in three rules** (D18); no outcome depends on them.
+- **Stage C as run differs from FREEZE.txt in four rules** (D18); no outcome depends on them.
 - **Hand-compiled files.** `data/by_eye_dispositions.csv`, `data/prior_art_candidate.csv`,
   `data/candidates_ranked.csv`, `data/raw/controls/ctrl_asassn.csv` and `data/controls.csv` were written
   by hand from the checks they cite.

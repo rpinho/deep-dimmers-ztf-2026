@@ -1,4 +1,4 @@
-# Deep dimmers from the ground: ZTF DR23 search, v1 (2026)
+# Deep dimmers from the ground: ZTF DR23 search, v1.1 (2026)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25137508.svg)](https://doi.org/10.5281/zenodo.25137508)
 
@@ -20,9 +20,10 @@ Companion to [On/Off Stars](https://github.com/rpinho/on-off-stars-2026), which 
     distances say 4–6 kpc. Either way it is about 1–3 kpc below the Galactic plane.
   - No prior report found. Three sources could not be checked: the Gaia Science Alerts index after
     early 2020, ADS full text and one restricted community candidate list (Zenodo 24118801). It is a candidate: its nature is undetermined and needs a spectrum.
-- **The other 72 survivors are explained.** 64 were rejected by the frozen rules (quasars, eclipsing
-  binaries, YSOs, blends, moving stars). The rest are 3 known CVs, 2 ZTF artefacts refuted by Gaia DR4
-  epoch photometry, 1 non-stellar source, 1 slow brightening, and 1 positive control.
+- **The other 103 survivors are explained.** 92 were rejected by the frozen rules (mostly quasars, then
+  eclipsing binaries, YSOs, blends, moving stars). The rest are 3 known CVs, a VSX YSO and an M31 variable,
+  2 ZTF artefacts refuted by Gaia DR4 epoch photometry, 1 non-stellar source, 2 slow brightenings, and 1
+  positive control.
 - **Controls.** The search recovers both ZTF-covered controls of its kind: 728670102601913728 and
   420785642573832576. The misses are explained by coverage.
 - **Completeness.** When ZTF samples a grey fade of 1.5–3 mag lasting 30–300 days, the pipeline recovers
@@ -31,12 +32,12 @@ Companion to [On/Off Stars](https://github.com/rpinho/on-off-stars-2026), which 
 
 ## Limitations
 
-- v1 covers |b| ≥ 10°. There, the frozen (strict) tier is complete, but 13,661 relaxed-tier stars are
-  still pending; v1.1 will finish them. The Galactic plane is not searched.
+- It covers |b| ≥ 10°, where both tiers are complete (v1.1 finished the 13,661 relaxed-tier stars v1
+  left pending; they added no candidate). The Galactic plane is not searched.
 - The candidate rests on ZTF and Gaia alone. ASAS-SN is too shallow, and ATLAS needs an account.
 - The Gaia Science Alerts index was unreachable, ADS full text was not searched, and one community
   candidate list (Goyal, Zenodo 24118801) is restricted. "We did not find" is not proof that nobody has.
-- Checked by three rounds of blind AI referee review (reports in `referee/`), not peer-reviewed.
+- Checked by blind AI referee review (three rounds for v1, one more for v1.1; reports in `referee/`), not peer-reviewed.
 
 ## Prior art
 

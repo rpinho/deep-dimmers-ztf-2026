@@ -51,7 +51,7 @@ ev[[c for c in ev.columns if not c.startswith("Unnamed")]].to_csv(D("stageB_eval
 print(json.dumps(n, indent=1)); print(rev.disposition.str.split(":").str[0].value_counts())
 
 # figure: every survivor, one panel each
-lc = pd.read_parquet(W("stageB_all_lc.parquet"))
+lc = pd.read_parquet(W("stageB_all_lc.parquet"), filters=[("star_id", "in", rev.star_id.tolist())])  # survivors only (memory)
 ids = rev.star_id.tolist()
 k = len(ids); ncol = 3; nrow = int(np.ceil(k / ncol))
 fig, axs = plt.subplots(nrow, ncol, figsize=(15, 2.6 * nrow), squeeze=False)

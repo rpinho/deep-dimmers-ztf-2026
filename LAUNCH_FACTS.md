@@ -1,4 +1,4 @@
-# LAUNCH_FACTS: deep dimmers from the ground (ZTF DR23), v1
+# LAUNCH_FACTS: deep dimmers from the ground (ZTF DR23), v1.1
 
 Facts for anyone writing about this release (Antigravity included). Every line is checked against
 REPORT.md. No X post from this lane. 
@@ -10,8 +10,8 @@ REPORT.md. No X post from this lane.
 ## What it is
 - A search of every row of the ZTF DR23 objects table (7,568,652,529 rows) for stars that fade by at
   least 1 mag in two bands for 10 days or more.
-- v1 covers |b| >= 10 deg. The frozen (strict) tier is complete there (12,785 stars); 13,661
-  relaxed-tier stars are still pending. The Galactic plane is not searched.
+- It covers |b| >= 10 deg, where both tiers are now complete (v1.1: 45,722 stars evaluated or
+  decided). The Galactic plane is not searched.
 
 ## The one new candidate
 - ZTF DR23 642208400017548 = Gaia DR4 1842873159934811136, ZTF alert name ZTF21aatsofn.
@@ -30,8 +30,9 @@ REPORT.md. No X post from this lane.
   "We did not find" is not proof.
 
 ## Everything else
-- 73 stars survived the light-curve stage. 64 were rejected by frozen rules, 3 are known CVs, 2 are ZTF
-  artefacts refuted by Gaia DR4 epoch photometry, 1 is not a star, 1 brightens, 1 is a control.
+- 104 stars survived the light-curve stage. 92 were rejected by frozen rules (mostly quasars), 5 are
+  other known objects (3 CVs, a YSO, a variable in M31), 2 are ZTF artefacts refuted by Gaia DR4 epoch
+  photometry, 1 is not a star, 2 brighten, 1 is a control.
 - Controls recovered: 728670102601913728 and 420785642573832576.
 - Completeness: 77-98% for 1.5-3 mag fades of 30-300 d when ZTF samples them; about half overall for
   hosts brighter than r = 18, and few for fainter ones.

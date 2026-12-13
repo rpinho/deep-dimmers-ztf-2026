@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this release, please cite it as below."
-title: "Deep dimmers from the ground: a ZTF DR23 search and one new fading-star candidate (v1)"
+title: "Deep dimmers from the ground: a ZTF DR23 search and one new fading-star candidate (v1.1)"
 type: software
 authors:
   - family-names: Pinho
     given-names: Ricardo
     orcid: "https://orcid.org/0009-0006-2744-2599"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-12"
 license: MIT
 doi: "10.5281/zenodo.25137508"

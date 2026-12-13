@@ -8,3 +8,7 @@ star_id,disposition,reason
 1509101100022260,artefact,"One ~1.8 mag ZTF dip in 2019.8-2020.1, only in sparse secondary field 1509; Gaia DR4 G flat at 15.17 (rms < 0.01) at 2019.8-2019.9 and ASAS-SN g (2,918 points) shows no dip."
 823107100000189,known,"ES Dra, VSX UGZ+VY (Z Cam/VY Scl cataclysmic variable); SIMBAD CV*. Listed in Frostbyrne (Zenodo 24943347) and Patel (Zenodo 25029512)."
 415106300006718,not_a_fade,"Monotonic 1.5 mag brightening over 2018-2025 at G = 20.7; the 'dip' is the early faint state measured against a later median. Gaia DR3 QSO candidate (low probability). Not a fading star; not pursued."
+470203200002624,not_a_fade,"ZTF light curve is a ~1.5 mag brightening (g 21.2 to 19.4 in 2021-22); the dip is the early faint state against a later median. PMN J1052+0209 (0.1 arcsec), a compact VLBI radio source in ICRF3 (Charlot+2020); AllWISE W1-W2 = 0.85, AGN-like; Gaia DR4 gives no class, so AGN/blazar is an inference. Relaxed tier, v1.1."
+695311400041898,known,"M31 variable [JPN2003] V176 (Joshi+2003, 0.6 arcsec), next to the M31 HII region [AMB2011] HII 2137; Gaia astrometry consistent with M31; crowded-field ZTF light curve. Not a Milky Way star. Relaxed tier, v1.1."
+434216400040981,known,"VSX VSSP J175100.41-003444.5, type YSO, r 18.1-20.2 (0.12 arcsec). Relaxed tier, v1.1."
+1448201400013447,artefact,"Blend-only reject (D18): a high-proper-motion star (Gaia DR4 3250289726147347968, G = 16.97, 828 mas/yr) passes within ~1.3 arcsec around 2021; r brightens 19.65 to 18.5 from 2020, so the dip is the earlier state. Relaxed tier, v1.1."

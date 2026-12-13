@@ -14,9 +14,7 @@ def ev(args):
     if len(lc): o.update(evaluate(lc))
     return o
 
-if __name__ == "__main__":
-    plan = pd.read_csv(sys.argv[1]); tg = pd.read_csv(sys.argv[2])
-    o2s = plan.groupby("oid").star_id.apply(list).to_dict()
+def build(o2s, plan):
     lc = pd.concat([pd.read_parquet(f) for f in glob.glob(os.path.join(ROOT, "_work", os.environ.get("LCDIR", "lc_rg"), "*.parquet"))], ignore_index=True)
     lc = lc[lc.oid.isin(o2s)]
     # DEVIATIONS D9: object ids fetched from IRSA (sparse row groups), cut at the last DR23 epoch
@@ -38,7 +36,33 @@ if __name__ == "__main__":
     m = plan[plan.oid.isin(have)][["oid", "star_id"]]
     lc = lc.merge(m, on="oid")
     lc.to_parquet(os.path.join(ROOT, "_work", "stageB_all_lc.parquet"))
-    with ProcessPoolExecutor(10) as ex:
+    return lc, have
+
+if __name__ == "__main__":
+    plan = pd.read_csv(sys.argv[1]); tg = pd.read_csv(sys.argv[2])
+    o2s = plan.groupby("oid").star_id.apply(list).to_dict()
+    if os.environ.get("REUSE_LC"):  # memory-light rerun: reuse the merged file a previous run wrote (same rows)
+        lc = pd.read_parquet(os.path.join(ROOT, "_work", "stageB_all_lc.parquet"))
+        irsa_dir = os.path.join(ROOT, "_work", "lc_irsa")
+        dr23_end = float(lc.mjd.max())  # every row in the file is already cut at the DR23 end
+        seen = set(lc.oid.unique()); extra = []
+        for o in set(o2s) - seen:  # ids fetched since that run: same cut and hex fix as build()
+            p = os.path.join(irsa_dir, f"{o}.parquet")
+            if os.path.exists(p):
+                x = pd.read_parquet(p)
+                for c in ("field", "ccdid", "qid"):
+                    x[c] = [int(str(v), 0) if isinstance(v, str) else int(v) for v in x[c]]
+                extra.append(x[x.mjd <= dr23_end])
+        if extra:
+            new = pd.concat(extra, ignore_index=True)
+            new = new.merge(plan[plan.oid.isin(set(new.oid))][["oid", "star_id"]], on="oid")
+            lc = pd.concat([lc, new[lc.columns]], ignore_index=True)
+            lc.to_parquet(os.path.join(ROOT, "_work", "stageB_all_lc.parquet"))
+        print("reuse: DR23 end", dr23_end, "; ids appended", len(extra))
+        have = set(lc.oid.unique()) | {o for o in o2s if os.path.exists(os.path.join(irsa_dir, f"{o}.parquet"))}
+    else:
+        lc, have = build(o2s, plan)
+    with ProcessPoolExecutor(int(os.environ.get("NPROC", 10))) as ex:
         res = list(ex.map(ev, ((s, g.drop(columns="star_id")) for s, g in lc.groupby("star_id")), chunksize=200))
     r = pd.DataFrame(res).merge(tg[["star_id", "ra", "dec", "b", "tier", "n_oids"]], on="star_id", how="right")
     pl = plan.assign(h=plan.oid.isin(have))

@@ -6,19 +6,18 @@
  "stageA_relaxed": 101259,
  "hib_targets": 45722,
  "hib_targets_strict": 12785,
- "hib_complete": 10439,
+ "hib_complete": 14641,
  "hib_complete_strict": 4707,
  "coverage": {
-  "relaxed_only|COMPLETE": 5732,
-  "relaxed_only|DECIDED_FAIL": 13544,
-  "relaxed_only|PENDING": 13661,
+  "relaxed_only|COMPLETE": 9934,
+  "relaxed_only|DECIDED_FAIL": 23003,
   "strict|COMPLETE": 4707,
   "strict|DECIDED_FAIL": 8078
  },
- "pass_dip_2band_frozen": 1303,
- "pass_stageB_frozen": 35,
- "pass_dip_2band_relaxed": 1551,
- "stageB_survivors": 73,
+ "pass_dip_2band_frozen": 2894,
+ "pass_stageB_frozen": 42,
+ "pass_dip_2band_relaxed": 3633,
+ "stageB_survivors": 104,
  "unexplained_no_disposition": 0,
  "candidates_after_inspection": 1
 }

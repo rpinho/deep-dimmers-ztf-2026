@@ -160,10 +160,14 @@ Recorded here because review_table.py applied them without an entry. None change
   so we reject it.
 - Periodic-eclipse check: FREEZE.txt says "flag, reviewed by eye"; review_table.py writes it as a reject. No survivor
   is rejected by periodicity alone (all 6 also carry a Gaia DR4 ECL/AGN class).
-- Blends: FREEZE.txt says "flagged"; review_table.py rejects them. Two survivors are rejected by the blend rule alone
-  (354114200016681, 1694104200033631). Both were inspected: a Gaia source 2.7 and 6.3 mag brighter lies 3.6" and
-  2.9" away, and the ZTF baselines (r = 14.5 and 12.6) are those of the bright neighbour, not of the target
-  (G = 16.8 and 18.6). The ZTF light curve does not measure the target.
+- Blends: FREEZE.txt says "flagged"; review_table.py rejects them. Three survivors are rejected by the blend rule
+  alone (354114200016681, 1694104200033631, and in v1.1 1448201400013447). The first two were inspected: a Gaia source
+  2.7 and 6.3 mag brighter lies 3.6" and 2.9" away, and the ZTF baselines (r = 14.5 and 12.6) are those of the bright
+  neighbour, not of the target (G = 16.8 and 18.6). The ZTF light curve does not measure the target.
+  1448201400013447 (G = 19.72): a high-proper-motion star (Gaia DR4 3250289726147347968, G = 16.97, parallax 33 mas,
+  proper motion 828 mas/yr) lay 4.5" away at the Gaia epoch and passes within about 1.3" of the target position
+  around 2021. The ZTF r light curve brightens from 19.65 to 18.5 from 2020 on: the "dip" is the earlier state
+  measured against a median raised by the neighbour.
 - Known variable classes from VSX, ZTF (Chen+2020), ASAS-SN, ATLAS and SIMBAD are computed (KNOWN_VAR) but not
   applied as an automatic reject. The 5 survivors that carry such a match and no other reject were dispositioned by
   eye: 3 catalogued CVs ("known"), the positive control 728670, and 537102200005891, which is also a Chen+2020 ZTF
@@ -175,3 +179,29 @@ corrupts 19-digit source_ids (the same bug as D14). The id-in-text and id-column
 the position match was unaffected. Fixed (ids read as Int64 and compared as exact digit strings) and re-run: one
 credit was added (ES Dra, 823107100000189, in Frostbyrne's candidates_pathwayA.txt). The candidate still has no
 match.
+
+## D20 (2026-12-12, v1.1): finishing the relaxed tier on the Mini, with a memory-light assembly
+v1 left 13,661 relaxed-only stars at |b| >= 10 pending. v1.1 fetched their remaining object ids from IRSA (round 6:
+13,768 ids, then round 7: 2,288 second-band ids after the D12 pruning; 0 failures), on a local machine at 6 threads,
+with no cloud spend. The method is unchanged. Two engineering changes:
+- The machine's memory guard caps the total of all running jobs, and other lanes were using most of it, so the full
+  re-assembly was stopped twice. `stageB_assemble.py` gained `REUSE_LC=1` (evaluate from the merged light-curve file
+  a previous run wrote, appending ids fetched since), and `scripts/stageB_update.py` re-evaluates only the stars that
+  gained ids (2,143), with the same DR23 cut, hex fix and evaluate(). The new rows were then appended to
+  `_work/stageB_all_lc.parquet` (17,000,239 + 459,143 rows, no object id in both) so every later step reads one file.
+- Check: re-evaluating all 10,570 stars that were complete in v1 (all latitudes; 10,439 at |b| >= 10) changed no
+  selection result. One diagnostic column
+  differs for one star (394110400000672, `pass_stageB_relaxed` True in v1, False now): two of its ids come from the
+  DR23 Parquet reads, which carry no magerr, so the pre-pass-2 noise term is NaN. That column is not used for
+  selection; pass 2 (D13) decides the relaxed tier with IRSA magerr, and this star's v1 pass-2 result (pass) stands.
+  We could not establish why the v1 file had a value there.
+Result: 31 new Stage B survivors (104 in all). 28 are rejected by the frozen rules (25 quasars/AGN, 24 of them with a QSO flag), and 3 were
+dispositioned by eye: a radio source with AGN-like WISE colour (PMN J1052+0209), a VSX YSO, and a variable in M31.
+No new candidate. The 73 v1 survivors keep identical flags and dispositions.
+- Pass-2 cache: pass2_magerr.py does not recompute a star already in its output, so 16 v1 survivors carry magerr
+  values computed when their id set was smaller. Their outcome cannot change: they pass the fixed 0.10 mag limit, and
+  magerr can only raise the limit.
+- A known leak of the relaxed tier: one Mira (331208100033290) passes its stability test; Gaia DR4's LPV class
+  rejects it.
+- The community-archive credit scan, the WISE colour test and the credit table were re-run on all 104 survivors. The
+  scan hits the same 10 stars as in v1; none of the 31 new survivors appears in the community archives.
